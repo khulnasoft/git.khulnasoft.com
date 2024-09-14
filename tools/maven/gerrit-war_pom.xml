@@ -2,7 +2,13 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.google.gerrit</groupId>
   <artifactId>gerrit-war</artifactId>
+<<<<<<< HEAD   (fafab8 Set change status to WIP if cherry-pick results in conflicts)
   <version>3.9.7-SNAPSHOT</version>
+||||||| BASE
+  <version>3.8.8-SNAPSHOT</version>
+=======
+  <version>3.8.9-SNAPSHOT</version>
+>>>>>>> BRANCH (23d0d6 Don't allow CORS for /plugins/[static/Documentation]/* by de)
   <packaging>war</packaging>
   <name>Gerrit Code Review - WAR</name>
   <description>Gerrit WAR</description>
