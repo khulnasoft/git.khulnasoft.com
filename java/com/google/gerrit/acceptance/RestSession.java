@@ -51,5 +51,39 @@ public interface RestSession {
 
   RestResponse delete(String endPoint) throws Exception;
 
+<<<<<<< HEAD   (81180d Merge branch 'stable-3.9' into stable-3.10)
   RestResponse deleteWithHeaders(String endPoint, Header... headers) throws Exception;
+||||||| BASE
+  public RestResponse delete(String endPoint) throws IOException {
+    return execute(Request.Delete(getUrl(endPoint)));
+  }
+
+  public RestResponse deleteWithHeaders(String endPoint, Header... headers) throws IOException {
+    Request delete = Request.Delete(getUrl(endPoint));
+    if (headers != null) {
+      delete.setHeaders(headers);
+    }
+    return execute(delete);
+  }
+
+  private String getUrl(String endPoint) {
+    return url + (account != null ? "/a" : "") + endPoint;
+  }
+=======
+  public RestResponse delete(String endPoint) throws IOException {
+    return execute(Request.Delete(getUrl(endPoint)));
+  }
+
+  public RestResponse deleteWithHeaders(String endPoint, Header... headers) throws IOException {
+    Request delete = Request.Delete(getUrl(endPoint));
+    if (headers != null) {
+      delete.setHeaders(headers);
+    }
+    return execute(delete);
+  }
+
+  public String getUrl(String endPoint) {
+    return url + (account != null ? "/a" : "") + endPoint;
+  }
+>>>>>>> BRANCH (8ced16 Manage change number prefixed URL to project/+/changeNum)
 }
