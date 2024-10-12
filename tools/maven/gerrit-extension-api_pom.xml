@@ -2,7 +2,13 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.google.gerrit</groupId>
   <artifactId>gerrit-extension-api</artifactId>
+<<<<<<< HEAD   (c9c7fd Set version to 3.9.8-SNAPSHOT)
   <version>3.9.8-SNAPSHOT</version>
+||||||| BASE
+  <version>3.8.9-SNAPSHOT</version>
+=======
+  <version>3.8.10-SNAPSHOT</version>
+>>>>>>> BRANCH (de57e3 Update git submodules)
   <packaging>jar</packaging>
   <name>Gerrit Code Review - Extension API</name>
   <description>API for Gerrit Extensions</description>
