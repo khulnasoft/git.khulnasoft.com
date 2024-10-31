@@ -145,8 +145,14 @@ public class IndexHtmlUtil {
         break;
       case PROFILE:
       case DASHBOARD:
+<<<<<<< HEAD   (0a769a Fix NullPointerException when looking for a fix.)
         // Dashboard is preloaded queries are added later when we check user is
         // authenticated.
+||||||| BASE
+        // Dashboard is preloaded queries are added later when we check user is authenticated.
+=======
+      // Dashboard is preloaded queries are added later when we check user is authenticated.
+>>>>>>> BRANCH (2a4455 Merge branch 'stable-3.9' into stable-3.10)
       case PAGE_WITHOUT_PRELOADING:
         break;
     }

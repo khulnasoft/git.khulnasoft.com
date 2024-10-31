@@ -49,6 +49,7 @@ public class PostLabels
   }
 
   @Override
+<<<<<<< HEAD   (0a769a Fix NullPointerException when looking for a fix.)
   public String defaultCommitMessage() {
     return "Update labels";
   }
@@ -62,6 +63,24 @@ public class PostLabels
     }
     if (resource.commitMessage != null) {
       throw new BadRequestException("commit message on label definition input not supported");
+||||||| BASE
+  public Response<?> apply(ProjectResource rsrc, BatchLabelInput input)
+      throws AuthException, UnprocessableEntityException, PermissionBackendException, IOException,
+          ConfigInvalidException, BadRequestException, ResourceConflictException {
+    if (!user.get().isIdentifiedUser()) {
+      throw new AuthException("Authentication required");
+=======
+  public Response<?> apply(ProjectResource rsrc, BatchLabelInput input)
+      throws AuthException,
+          UnprocessableEntityException,
+          PermissionBackendException,
+          IOException,
+          ConfigInvalidException,
+          BadRequestException,
+          ResourceConflictException {
+    if (!user.get().isIdentifiedUser()) {
+      throw new AuthException("Authentication required");
+>>>>>>> BRANCH (2a4455 Merge branch 'stable-3.9' into stable-3.10)
     }
 
     return setLabel.updateLabel(config, labelType, resource);

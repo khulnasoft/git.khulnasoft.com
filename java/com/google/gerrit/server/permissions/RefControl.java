@@ -710,6 +710,7 @@ public class RefControl {
       if (resolvedRef == null) {
         return false;
       }
+<<<<<<< HEAD   (0a769a Fix NullPointerException when looking for a fix.)
       return projectControl.asForProject()
           .filter(
               ImmutableList.of(resolvedRef), repo, PermissionBackend.RefFilterOptions.defaults())
@@ -717,6 +718,44 @@ public class RefControl {
           .anyMatch(r -> refName.equals(r.getName()));
     } catch (IOException e) {
       throw new PermissionBackendException(e);
+||||||| BASE
+
+      try (Repository repo =
+          repositoryManager.openRepository(projectControl.getProject().getNameKey())) {
+        // Tag visibility requires going through RefFilter because it entails loading all taggable
+        // refs and filtering them all by visibility.
+        Ref resolvedRef = repo.getRefDatabase().exactRef(refName);
+        if (resolvedRef == null) {
+          return false;
+        }
+        return projectControl.asForProject()
+            .filter(
+                ImmutableList.of(resolvedRef), repo, PermissionBackend.RefFilterOptions.defaults())
+            .stream()
+            .anyMatch(r -> refName.equals(r.getName()));
+      } catch (IOException e) {
+        throw new PermissionBackendException(e);
+      }
+=======
+
+      try (Repository repo =
+          repositoryManager.openRepository(projectControl.getProject().getNameKey())) {
+        // Tag visibility requires going through RefFilter because it entails loading all taggable
+        // refs and filtering them all by visibility.
+        Ref resolvedRef = repo.getRefDatabase().exactRef(refName);
+        if (resolvedRef == null) {
+          return false;
+        }
+        return projectControl
+            .asForProject()
+            .filter(
+                ImmutableList.of(resolvedRef), repo, PermissionBackend.RefFilterOptions.defaults())
+            .stream()
+            .anyMatch(r -> refName.equals(r.getName()));
+      } catch (IOException e) {
+        throw new PermissionBackendException(e);
+      }
+>>>>>>> BRANCH (2a4455 Merge branch 'stable-3.9' into stable-3.10)
     }
   }
 

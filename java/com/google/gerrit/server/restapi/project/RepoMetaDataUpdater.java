@@ -100,6 +100,7 @@ public class RepoMetaDataUpdater {
     this.jsonFactory = jsonFactory;
   }
 
+<<<<<<< HEAD   (0a769a Fix NullPointerException when looking for a fix.)
   /**
    * Returns a creator for creating project config changes.
    *
@@ -131,6 +132,35 @@ public class RepoMetaDataUpdater {
     message = validateMessage(message, defaultMessage);
     PermissionBackend.ForProject forProject =
         permissionBackend.user(user.get()).project(projectName);
+||||||| BASE
+  public Change updateAndCreateChangeForReview(
+      Project.NameKey projectName,
+      CurrentUser user,
+      String message,
+      ProjectConfigUpdater projectConfigUpdater)
+      throws ConfigInvalidException, IOException, RestApiException, UpdateException,
+          InvalidNameException, PermissionBackendException {
+    checkArgument(!message.isBlank(), "The message must not be empty");
+    message = validateMessage(message);
+
+    PermissionBackend.ForProject forProject = permissionBackend.user(user).project(projectName);
+=======
+  public Change updateAndCreateChangeForReview(
+      Project.NameKey projectName,
+      CurrentUser user,
+      String message,
+      ProjectConfigUpdater projectConfigUpdater)
+      throws ConfigInvalidException,
+          IOException,
+          RestApiException,
+          UpdateException,
+          InvalidNameException,
+          PermissionBackendException {
+    checkArgument(!message.isBlank(), "The message must not be empty");
+    message = validateMessage(message);
+
+    PermissionBackend.ForProject forProject = permissionBackend.user(user).project(projectName);
+>>>>>>> BRANCH (2a4455 Merge branch 'stable-3.9' into stable-3.10)
     if (!check(forProject, ProjectPermission.READ_CONFIG)) {
       throw new AuthException(RefNames.REFS_CONFIG + " not visible");
     }
@@ -327,6 +357,7 @@ public class RepoMetaDataUpdater {
       }
     }
 
+<<<<<<< HEAD   (0a769a Fix NullPointerException when looking for a fix.)
     // ProjectConfig doesn't currently support fusing into a BatchUpdate.
     @SuppressWarnings("deprecation")
     private ChangeInserter newInserter(Change.Id changeId, RevCommit commit) {
@@ -337,6 +368,75 @@ public class RepoMetaDataUpdater {
               ApprovalsUtil.renderMessageWithApprovals(1, ImmutableMap.of(), ImmutableMap.of()))
           .setValidate(false)
           .setUpdateRef(false);
+||||||| BASE
+  public void updateWithoutReview(
+      Project.NameKey projectName, String message, ProjectConfigUpdater projectConfigUpdater)
+      throws ConfigInvalidException, IOException, PermissionBackendException, AuthException,
+          ResourceConflictException, InvalidNameException, BadRequestException {
+    updateWithoutReview(
+        projectName, message, /*skipPermissionsCheck=*/ false, projectConfigUpdater);
+  }
+
+  public void updateWithoutReview(
+      Project.NameKey projectName,
+      String message,
+      boolean skipPermissionsCheck,
+      ProjectConfigUpdater projectConfigUpdater)
+      throws ConfigInvalidException, IOException, PermissionBackendException, AuthException,
+          ResourceConflictException, InvalidNameException, BadRequestException {
+    message = validateMessage(message);
+    if (!skipPermissionsCheck) {
+      permissionBackend.currentUser().project(projectName).check(ProjectPermission.WRITE_CONFIG);
+    }
+
+    try (MetaDataUpdate md = metaDataUpdateFactory.get().create(projectName)) {
+      ProjectConfig config = projectConfigFactory.read(md);
+
+      projectConfigUpdater.update(config);
+      md.setMessage(message);
+      config.commit(md);
+      projectCache.evictAndReindex(config.getProject());
+      createGroupPermissionSyncer.syncIfNeeded();
+=======
+  public void updateWithoutReview(
+      Project.NameKey projectName, String message, ProjectConfigUpdater projectConfigUpdater)
+      throws ConfigInvalidException,
+          IOException,
+          PermissionBackendException,
+          AuthException,
+          ResourceConflictException,
+          InvalidNameException,
+          BadRequestException {
+    updateWithoutReview(
+        projectName, message, /* skipPermissionsCheck= */ false, projectConfigUpdater);
+  }
+
+  public void updateWithoutReview(
+      Project.NameKey projectName,
+      String message,
+      boolean skipPermissionsCheck,
+      ProjectConfigUpdater projectConfigUpdater)
+      throws ConfigInvalidException,
+          IOException,
+          PermissionBackendException,
+          AuthException,
+          ResourceConflictException,
+          InvalidNameException,
+          BadRequestException {
+    message = validateMessage(message);
+    if (!skipPermissionsCheck) {
+      permissionBackend.currentUser().project(projectName).check(ProjectPermission.WRITE_CONFIG);
+    }
+
+    try (MetaDataUpdate md = metaDataUpdateFactory.get().create(projectName)) {
+      ProjectConfig config = projectConfigFactory.read(md);
+
+      projectConfigUpdater.update(config);
+      md.setMessage(message);
+      config.commit(md);
+      projectCache.evictAndReindex(config.getProject());
+      createGroupPermissionSyncer.syncIfNeeded();
+>>>>>>> BRANCH (2a4455 Merge branch 'stable-3.9' into stable-3.10)
     }
   }
 
@@ -362,4 +462,25 @@ public class RepoMetaDataUpdater {
       return false;
     }
   }
+<<<<<<< HEAD   (0a769a Fix NullPointerException when looking for a fix.)
+||||||| BASE
+
+  @FunctionalInterface
+  public interface ProjectConfigUpdater {
+    void update(ProjectConfig config)
+        throws BadRequestException, InvalidNameException, PermissionBackendException,
+            ResourceConflictException, AuthException;
+  }
+=======
+
+  @FunctionalInterface
+  public interface ProjectConfigUpdater {
+    void update(ProjectConfig config)
+        throws BadRequestException,
+            InvalidNameException,
+            PermissionBackendException,
+            ResourceConflictException,
+            AuthException;
+  }
+>>>>>>> BRANCH (2a4455 Merge branch 'stable-3.9' into stable-3.10)
 }

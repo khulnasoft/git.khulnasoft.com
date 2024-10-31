@@ -122,6 +122,11 @@ public class CreateChangeIT extends AbstractDaemonTest {
   @Inject private ExtensionRegistry extensionRegistry;
   @Inject private CreateChange createChangeImpl;
   @Inject private BatchUpdate.Factory updateFactory;
+<<<<<<< HEAD   (0a769a Fix NullPointerException when looking for a fix.)
+||||||| BASE
+=======
+  ;
+>>>>>>> BRANCH (2a4455 Merge branch 'stable-3.9' into stable-3.10)
 
   @Before
   public void addNonCommitHead() throws Exception {

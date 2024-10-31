@@ -48,7 +48,17 @@ public class CreateAccessChange implements RestModifyView<ProjectResource, Proje
 
   @Override
   public Response<ChangeInfo> apply(ProjectResource rsrc, ProjectAccessInput input)
+<<<<<<< HEAD   (0a769a Fix NullPointerException when looking for a fix.)
       throws PermissionBackendException, IOException, ConfigInvalidException, UpdateException,
+||||||| BASE
+      throws PermissionBackendException, IOException, ConfigInvalidException, InvalidNameException,
+=======
+      throws PermissionBackendException,
+          IOException,
+          ConfigInvalidException,
+          InvalidNameException,
+          UpdateException,
+>>>>>>> BRANCH (2a4455 Merge branch 'stable-3.9' into stable-3.10)
           RestApiException {
     ImmutableList<AccessSection> removals =
         setAccess.getAccessSections(input.remove, /* rejectNonResolvableGroups= */ false);

@@ -109,8 +109,54 @@ public class SetAccess implements RestModifyView<ProjectResource, ProjectAccessI
           identifiedUser.get(),
           config,
           rsrc.getNameKey(),
+<<<<<<< HEAD   (0a769a Fix NullPointerException when looking for a fix.)
           input.parent == null ? null : Project.nameKey(input.parent),
           !checkedAdmin);
+||||||| BASE
+          message,
+          /*skipPermissionsCheck=*/ true,
+          config -> {
+            // Check that the user has the right permissions.
+            boolean checkedAdmin = false;
+            for (AccessSection section : Iterables.concat(additions, removals)) {
+              boolean isGlobalCapabilities =
+                  AccessSection.GLOBAL_CAPABILITIES.equals(section.getName());
+              if (isGlobalCapabilities) {
+                if (!checkedAdmin) {
+                  permissionBackend.currentUser().check(GlobalPermission.ADMINISTRATE_SERVER);
+                  checkedAdmin = true;
+                }
+              } else {
+                permissionBackend
+                    .currentUser()
+                    .project(rsrc.getNameKey())
+                    .ref(section.getName())
+                    .check(RefPermission.WRITE_CONFIG);
+              }
+            }
+=======
+          message,
+          /* skipPermissionsCheck= */ true,
+          config -> {
+            // Check that the user has the right permissions.
+            boolean checkedAdmin = false;
+            for (AccessSection section : Iterables.concat(additions, removals)) {
+              boolean isGlobalCapabilities =
+                  AccessSection.GLOBAL_CAPABILITIES.equals(section.getName());
+              if (isGlobalCapabilities) {
+                if (!checkedAdmin) {
+                  permissionBackend.currentUser().check(GlobalPermission.ADMINISTRATE_SERVER);
+                  checkedAdmin = true;
+                }
+              } else {
+                permissionBackend
+                    .currentUser()
+                    .project(rsrc.getNameKey())
+                    .ref(section.getName())
+                    .check(RefPermission.WRITE_CONFIG);
+              }
+            }
+>>>>>>> BRANCH (2a4455 Merge branch 'stable-3.9' into stable-3.10)
 
       updater.commitConfigUpdate();
       createGroupPermissionSyncer.syncIfNeeded();

@@ -43,8 +43,19 @@ public class PutDescription implements RestModifyView<ProjectResource, Descripti
 
   @Override
   public Response<String> apply(ProjectResource resource, DescriptionInput input)
+<<<<<<< HEAD   (0a769a Fix NullPointerException when looking for a fix.)
       throws AuthException, ResourceConflictException, ResourceNotFoundException, IOException,
           PermissionBackendException, BadRequestException, MethodNotAllowedException {
+||||||| BASE
+      throws AuthException, ResourceConflictException, ResourceNotFoundException, IOException,
+          PermissionBackendException {
+=======
+      throws AuthException,
+          ResourceConflictException,
+          ResourceNotFoundException,
+          IOException,
+          PermissionBackendException {
+>>>>>>> BRANCH (2a4455 Merge branch 'stable-3.9' into stable-3.10)
     if (input == null) {
       input = new DescriptionInput(); // Delete would set description to null.
     }
