@@ -65,9 +65,20 @@ public class PrologRulesWarningValidator implements CommitValidationListener {
             .loadModifiedFilesAgainstParentIfNecessary(
                 receiveEvent.project.getNameKey(),
                 receiveEvent.commit,
+<<<<<<< HEAD   (826c67 Merge "Merge branch 'stable-3.9' into stable-3.10" into stab)
                 /* parentNum=*/ 0,
                 /* enableRenameDetection= */ true)
             .entrySet().stream()
+||||||| BASE
+                /* parentNum=*/ 0,
+                DiffOptions.DEFAULTS)
+            .entrySet().stream()
+=======
+                /* parentNum= */ 0,
+                DiffOptions.DEFAULTS)
+            .entrySet()
+            .stream()
+>>>>>>> BRANCH (0dc06c Merge branch 'stable-3.8' into stable-3.9)
             .filter(e -> fileName.equals(e.getKey()))
             .collect(Collectors.toList());
     if (matchingEntries.size() != 1) {

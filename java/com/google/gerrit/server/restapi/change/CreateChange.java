@@ -189,8 +189,12 @@ public class CreateChange
 
   @Override
   public Response<ChangeInfo> apply(TopLevelResource parent, ChangeInput input)
-      throws IOException, InvalidChangeOperationException, RestApiException, UpdateException,
-          PermissionBackendException, ConfigInvalidException {
+      throws IOException,
+          InvalidChangeOperationException,
+          RestApiException,
+          UpdateException,
+          PermissionBackendException,
+          ConfigInvalidException {
     if (Strings.isNullOrEmpty(input.project)) {
       throw new BadRequestException("project must be non-empty");
     }
@@ -231,7 +235,10 @@ public class CreateChange
    */
   public Response<ChangeInfo> execute(
       BatchUpdate.Factory updateFactory, ChangeInput input, ProjectResource projectResource)
-      throws IOException, RestApiException, UpdateException, PermissionBackendException,
+      throws IOException,
+          RestApiException,
+          UpdateException,
+          PermissionBackendException,
           ConfigInvalidException {
     return execute(updateFactory, input, projectResource, Optional.empty());
   }
@@ -386,9 +393,20 @@ public class CreateChange
       ChangeInput input,
       IdentifiedUser me,
       ProjectState projectState,
+<<<<<<< HEAD   (826c67 Merge "Merge branch 'stable-3.9' into stable-3.10" into stab)
       BatchUpdate.Factory updateFactory,
       Optional<CommitTreeSupplier> commitTreeSupplier)
       throws RestApiException, PermissionBackendException, IOException, ConfigInvalidException,
+||||||| BASE
+      BatchUpdate.Factory updateFactory)
+      throws RestApiException, PermissionBackendException, IOException, ConfigInvalidException,
+=======
+      BatchUpdate.Factory updateFactory)
+      throws RestApiException,
+          PermissionBackendException,
+          IOException,
+          ConfigInvalidException,
+>>>>>>> BRANCH (0dc06c Merge branch 'stable-3.8' into stable-3.9)
           UpdateException {
     try (RefUpdateContext ctx = RefUpdateContext.open(CHANGE_MODIFICATION)) {
       logger.atFine().log(
@@ -556,7 +574,9 @@ public class CreateChange
       @Nullable PatchSet basePatchSet,
       @Nullable String baseCommit,
       @Nullable MergeInput mergeInput)
-      throws BadRequestException, IOException, UnprocessableEntityException,
+      throws BadRequestException,
+          IOException,
+          UnprocessableEntityException,
           ResourceConflictException {
     if (basePatchSet != null) {
       return basePatchSet.commitId();

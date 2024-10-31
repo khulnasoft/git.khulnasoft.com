@@ -223,6 +223,7 @@ public class MergeUtil {
       int parentIndex,
       boolean ignoreIdenticalTree,
       boolean allowConflicts)
+<<<<<<< HEAD   (826c67 Merge "Merge branch 'stable-3.9' into stable-3.10" into stab)
       throws IOException, MergeIdenticalTreeException, MergeConflictException,
           MethodNotAllowedException, InvalidMergeStrategyException {
     return createCherryPickFromCommit(
@@ -253,6 +254,16 @@ public class MergeUtil {
       boolean diff3Format)
       throws IOException, MergeIdenticalTreeException, MergeConflictException,
           MethodNotAllowedException, InvalidMergeStrategyException {
+||||||| BASE
+      throws IOException, MergeIdenticalTreeException, MergeConflictException,
+          MethodNotAllowedException, InvalidMergeStrategyException {
+=======
+      throws IOException,
+          MergeIdenticalTreeException,
+          MergeConflictException,
+          MethodNotAllowedException,
+          InvalidMergeStrategyException {
+>>>>>>> BRANCH (0dc06c Merge branch 'stable-3.8' into stable-3.9)
 
     ThreeWayMerger m = newThreeWayMerger(inserter, repoConfig);
     m.setBase(originalCommit.getParent(parentIndex));
@@ -479,7 +490,9 @@ public class MergeUtil {
       PersonIdent committerIdent,
       String commitMsg,
       CodeReviewRevWalk rw)
-      throws IOException, MergeIdenticalTreeException, MergeConflictException,
+      throws IOException,
+          MergeIdenticalTreeException,
+          MergeConflictException,
           InvalidMergeStrategyException {
     return createMergeCommit(
         inserter,
@@ -505,7 +518,9 @@ public class MergeUtil {
       PersonIdent committerIdent,
       String commitMsg,
       CodeReviewRevWalk rw)
-      throws IOException, MergeIdenticalTreeException, MergeConflictException,
+      throws IOException,
+          MergeIdenticalTreeException,
+          MergeConflictException,
           InvalidMergeStrategyException {
 
     if (!MergeStrategy.THEIRS.getName().equals(mergeStrategy)

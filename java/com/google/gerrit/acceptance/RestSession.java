@@ -33,7 +33,17 @@ public interface RestSession {
 
   RestResponse head(String endPoint) throws Exception;
 
+<<<<<<< HEAD   (826c67 Merge "Merge branch 'stable-3.9' into stable-3.10" into stab)
   RestResponse put(String endPoint) throws Exception;
+||||||| BASE
+  public RestResponse put(String endPoint) throws IOException {
+    return put(endPoint, /* content = */ null);
+  }
+=======
+  public RestResponse put(String endPoint) throws IOException {
+    return put(endPoint, /* content= */ null);
+  }
+>>>>>>> BRANCH (0dc06c Merge branch 'stable-3.8' into stable-3.9)
 
   RestResponse put(String endPoint, Object content) throws Exception;
 
@@ -43,7 +53,17 @@ public interface RestSession {
 
   RestResponse putRaw(String endPoint, RawInput stream) throws Exception;
 
+<<<<<<< HEAD   (826c67 Merge "Merge branch 'stable-3.9' into stable-3.10" into stab)
   RestResponse post(String endPoint) throws Exception;
+||||||| BASE
+  public RestResponse post(String endPoint) throws IOException {
+    return post(endPoint, /* content = */ null);
+  }
+=======
+  public RestResponse post(String endPoint) throws IOException {
+    return post(endPoint, /* content= */ null);
+  }
+>>>>>>> BRANCH (0dc06c Merge branch 'stable-3.8' into stable-3.9)
 
   RestResponse post(String endPoint, Object content) throws Exception;
 

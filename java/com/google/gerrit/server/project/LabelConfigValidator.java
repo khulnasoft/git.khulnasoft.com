@@ -345,8 +345,16 @@ public class LabelConfigValidator implements CommitValidationListener {
           receiveEvent.diffOperations.loadModifiedFilesAgainstParentIfNecessary(
               receiveEvent.getProjectNameKey(),
               receiveEvent.commit,
+<<<<<<< HEAD   (826c67 Merge "Merge branch 'stable-3.9' into stable-3.10" into stab)
               /* parentNum=*/ 0,
               /* enableRenameDetection= */ true);
+||||||| BASE
+              /* parentNum=*/ 0,
+              DiffOptions.DEFAULTS);
+=======
+              /* parentNum= */ 0,
+              DiffOptions.DEFAULTS);
+>>>>>>> BRANCH (0dc06c Merge branch 'stable-3.8' into stable-3.9)
     }
     return fileDiffOutputs.keySet().contains(fileName);
   }

@@ -125,6 +125,7 @@ public class ReplyAttentionSetUpdates {
    * @param postReviewOp the {@link PostReviewOp} that is being executed before the attention set
    *     updates
    */
+<<<<<<< HEAD   (826c67 Merge "Merge branch 'stable-3.9' into stable-3.10" into stab)
   public void updateAttentionSetOnPostReview(
       BatchUpdate bu,
       PostReviewOp postReviewOp,
@@ -135,6 +136,20 @@ public class ReplyAttentionSetUpdates {
           UnprocessableEntityException, ConfigInvalidException {
     requireNonNull(postReviewOp, "postReviewOp must not be null");
 
+||||||| BASE
+  public void updateAttentionSet(
+      BatchUpdate bu, ChangeNotes changeNotes, ReviewInput input, CurrentUser currentUser)
+      throws BadRequestException, IOException, PermissionBackendException,
+          UnprocessableEntityException, ConfigInvalidException {
+=======
+  public void updateAttentionSet(
+      BatchUpdate bu, ChangeNotes changeNotes, ReviewInput input, CurrentUser currentUser)
+      throws BadRequestException,
+          IOException,
+          PermissionBackendException,
+          UnprocessableEntityException,
+          ConfigInvalidException {
+>>>>>>> BRANCH (0dc06c Merge branch 'stable-3.8' into stable-3.9)
     processManualUpdates(bu, changeNotes, input);
     if (input.ignoreAutomaticAttentionSetRules) {
 
@@ -351,8 +366,11 @@ public class ReplyAttentionSetUpdates {
 
   /** Process the manual updates of the attention set. */
   private void processManualUpdates(BatchUpdate bu, ChangeNotes changeNotes, ReviewInput input)
-      throws BadRequestException, IOException, PermissionBackendException,
-          UnprocessableEntityException, ConfigInvalidException {
+      throws BadRequestException,
+          IOException,
+          PermissionBackendException,
+          UnprocessableEntityException,
+          ConfigInvalidException {
     Set<Account.Id> accountsChangedInCommit = new HashSet<>();
     // If we specify a user to remove, and the user is in the attention set, we remove it.
     if (input.removeFromAttentionSet != null) {
@@ -479,8 +497,11 @@ public class ReplyAttentionSetUpdates {
       ChangeNotes changeNotes,
       AttentionSetInput add,
       Set<Account.Id> accountsChangedInCommit)
-      throws BadRequestException, IOException, PermissionBackendException,
-          UnprocessableEntityException, ConfigInvalidException {
+      throws BadRequestException,
+          IOException,
+          PermissionBackendException,
+          UnprocessableEntityException,
+          ConfigInvalidException {
     AttentionSetUtil.validateInput(add);
     try {
       Account.Id attentionUserId =
@@ -501,8 +522,11 @@ public class ReplyAttentionSetUpdates {
       ChangeNotes changeNotes,
       AttentionSetInput remove,
       Set<Account.Id> accountsChangedInCommit)
-      throws BadRequestException, IOException, PermissionBackendException,
-          UnprocessableEntityException, ConfigInvalidException {
+      throws BadRequestException,
+          IOException,
+          PermissionBackendException,
+          UnprocessableEntityException,
+          ConfigInvalidException {
     AttentionSetUtil.validateInput(remove);
     try {
       Account.Id attentionUserId =
@@ -523,8 +547,11 @@ public class ReplyAttentionSetUpdates {
 
   private Account.Id getAccountId(
       ChangeNotes changeNotes, String user, AttentionSetUpdate.Operation operation)
-      throws ConfigInvalidException, IOException, UnprocessableEntityException,
-          PermissionBackendException, AuthException {
+      throws ConfigInvalidException,
+          IOException,
+          UnprocessableEntityException,
+          PermissionBackendException,
+          AuthException {
     Account.Id attentionUserId = accountResolver.resolve(user).asUnique().account().id();
     try {
       permissionBackend
@@ -551,8 +578,12 @@ public class ReplyAttentionSetUpdates {
       String user,
       Set<Account.Id> accountsChangedInCommit,
       AttentionSetUpdate.Operation operation)
-      throws ConfigInvalidException, IOException, PermissionBackendException,
-          UnprocessableEntityException, BadRequestException, AuthException {
+      throws ConfigInvalidException,
+          IOException,
+          PermissionBackendException,
+          UnprocessableEntityException,
+          BadRequestException,
+          AuthException {
     try {
       Account.Id attentionUserId = getAccountId(changeNotes, user, operation);
       if (accountsChangedInCommit.contains(attentionUserId)) {
