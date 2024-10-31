@@ -55,7 +55,20 @@ public class ExternalIdsConsistencyCheckerNoteDbImpl implements ExternalIdsConsi
     this.repoManager = repoManager;
     this.allUsers = allUsers;
     this.validator = validator;
+<<<<<<< HEAD   (826c67 Merge "Merge branch 'stable-3.9' into stable-3.10" into stab)
     this.externalIdFactory = externalIdFactory;
+||||||| BASE
+    checkState(
+        externalIdFactory instanceof ExternalIdFactoryNoteDbImpl,
+        "ExternalIdsConsistencyCheckerNoteDbImpl must be initiated with ExternalIdFactoryNoteDbImpl.");
+    this.externalIdFactory = (ExternalIdFactoryNoteDbImpl) externalIdFactory;
+=======
+    checkState(
+        externalIdFactory instanceof ExternalIdFactoryNoteDbImpl,
+        "ExternalIdsConsistencyCheckerNoteDbImpl must be initiated with"
+            + " ExternalIdFactoryNoteDbImpl.");
+    this.externalIdFactory = (ExternalIdFactoryNoteDbImpl) externalIdFactory;
+>>>>>>> BRANCH (aee8b1 Merge branch 'stable-3.8' into stable-3.9)
   }
 
   @Override

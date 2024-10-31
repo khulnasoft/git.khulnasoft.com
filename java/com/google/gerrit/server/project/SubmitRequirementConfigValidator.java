@@ -115,9 +115,20 @@ public class SubmitRequirementConfigValidator implements CommitValidationListene
         .loadModifiedFilesAgainstParentIfNecessary(
             receiveEvent.project.getNameKey(),
             receiveEvent.commit,
+<<<<<<< HEAD   (826c67 Merge "Merge branch 'stable-3.9' into stable-3.10" into stab)
             /* parentNum=*/ 0,
             /* enableRenameDetection= */ true)
         .keySet().stream()
+||||||| BASE
+            /* parentNum=*/ 0,
+            DiffOptions.DEFAULTS)
+        .keySet().stream()
+=======
+            /* parentNum= */ 0,
+            DiffOptions.DEFAULTS)
+        .keySet()
+        .stream()
+>>>>>>> BRANCH (aee8b1 Merge branch 'stable-3.8' into stable-3.9)
         .anyMatch(fileName::equals);
   }
 

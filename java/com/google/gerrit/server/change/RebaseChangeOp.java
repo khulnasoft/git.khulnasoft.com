@@ -312,8 +312,19 @@ public class RebaseChangeOp implements BatchUpdateOp {
 
   @Override
   public void updateRepo(RepoContext ctx)
+<<<<<<< HEAD   (826c67 Merge "Merge branch 'stable-3.9' into stable-3.10" into stab)
       throws InvalidChangeOperationException, RestApiException, IOException, NoSuchChangeException,
           PermissionBackendException, DiffNotAvailableException {
+||||||| BASE
+      throws InvalidChangeOperationException, RestApiException, IOException, NoSuchChangeException,
+          PermissionBackendException {
+=======
+      throws InvalidChangeOperationException,
+          RestApiException,
+          IOException,
+          NoSuchChangeException,
+          PermissionBackendException {
+>>>>>>> BRANCH (aee8b1 Merge branch 'stable-3.8' into stable-3.9)
     // Ok that originalPatchSet was not read in a transaction, since we just
     // need its revision.
     RevWalk rw = ctx.getRevWalk();
