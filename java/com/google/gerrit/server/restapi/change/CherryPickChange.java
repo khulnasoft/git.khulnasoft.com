@@ -163,8 +163,12 @@ public class CherryPickChange {
    * @throws NoSuchProjectException Can't find project state.
    */
   public Result cherryPick(Change change, PatchSet patch, CherryPickInput input, BranchNameKey dest)
-      throws IOException, InvalidChangeOperationException, UpdateException, RestApiException,
-          ConfigInvalidException, NoSuchProjectException {
+      throws IOException,
+          InvalidChangeOperationException,
+          UpdateException,
+          RestApiException,
+          ConfigInvalidException,
+          NoSuchProjectException {
     return cherryPick(
         change,
         change.getProject(),
@@ -204,8 +208,12 @@ public class CherryPickChange {
       ObjectId sourceCommit,
       CherryPickInput input,
       BranchNameKey dest)
-      throws IOException, InvalidChangeOperationException, UpdateException, RestApiException,
-          ConfigInvalidException, NoSuchProjectException {
+      throws IOException,
+          InvalidChangeOperationException,
+          UpdateException,
+          RestApiException,
+          ConfigInvalidException,
+          NoSuchProjectException {
     return cherryPick(
         sourceChange,
         project,
@@ -263,10 +271,24 @@ public class CherryPickChange {
       @Nullable Change.Id revertedChange,
       @Nullable ObjectId changeIdForNewChange,
       @Nullable Change.Id idForNewChange,
+<<<<<<< HEAD   (71c50e Merge branch 'stable-3.8' into stable-3.9)
       @Nullable Boolean workInProgress,
       Optional<RevCommit> verifiedBaseCommit)
       throws IOException, InvalidChangeOperationException, UpdateException, RestApiException,
           ConfigInvalidException, NoSuchProjectException {
+||||||| BASE
+      @Nullable Boolean workInProgress)
+      throws IOException, InvalidChangeOperationException, UpdateException, RestApiException,
+          ConfigInvalidException, NoSuchProjectException {
+=======
+      @Nullable Boolean workInProgress)
+      throws IOException,
+          InvalidChangeOperationException,
+          UpdateException,
+          RestApiException,
+          ConfigInvalidException,
+          NoSuchProjectException {
+>>>>>>> BRANCH (d90ea3 Update google-java-format to 1.24.0)
     IdentifiedUser identifiedUser = user.get();
     try (Repository git = gitManager.openRepository(project);
         // This inserter and revwalk *must* be passed to any BatchUpdates
