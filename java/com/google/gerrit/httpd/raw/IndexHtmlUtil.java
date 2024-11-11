@@ -145,8 +145,14 @@ public class IndexHtmlUtil {
         break;
       case PROFILE:
       case DASHBOARD:
+<<<<<<< HEAD   (4547c4 Set version to 3.11.0-rc3)
         // Dashboard is preloaded queries are added later when we check user is
         // authenticated.
+||||||| BASE
+        // Dashboard is preloaded queries are added later when we check user is authenticated.
+=======
+      // Dashboard is preloaded queries are added later when we check user is authenticated.
+>>>>>>> BRANCH (6e1bad Merge branch 'stable-3.9' into stable-3.10)
       case PAGE_WITHOUT_PRELOADING:
         break;
     }

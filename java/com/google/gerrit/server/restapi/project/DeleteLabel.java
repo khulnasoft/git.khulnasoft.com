@@ -41,8 +41,37 @@ public class DeleteLabel implements RestModifyView<LabelResource, InputWithCommi
 
   @Override
   public Response<?> apply(LabelResource rsrc, InputWithCommitMessage input)
+<<<<<<< HEAD   (4547c4 Set version to 3.11.0-rc3)
       throws AuthException, ResourceNotFoundException, PermissionBackendException, IOException,
           ConfigInvalidException, BadRequestException, MethodNotAllowedException {
+||||||| BASE
+      throws AuthException, ResourceNotFoundException, PermissionBackendException, IOException,
+          ConfigInvalidException {
+    if (!user.get().isIdentifiedUser()) {
+      throw new AuthException("Authentication required");
+    }
+
+    permissionBackend
+        .currentUser()
+        .project(rsrc.getProject().getNameKey())
+        .check(ProjectPermission.WRITE_CONFIG);
+
+=======
+      throws AuthException,
+          ResourceNotFoundException,
+          PermissionBackendException,
+          IOException,
+          ConfigInvalidException {
+    if (!user.get().isIdentifiedUser()) {
+      throw new AuthException("Authentication required");
+    }
+
+    permissionBackend
+        .currentUser()
+        .project(rsrc.getProject().getNameKey())
+        .check(ProjectPermission.WRITE_CONFIG);
+
+>>>>>>> BRANCH (6e1bad Merge branch 'stable-3.9' into stable-3.10)
     if (input == null) {
       input = new InputWithCommitMessage();
     }

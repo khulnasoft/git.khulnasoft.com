@@ -121,6 +121,7 @@ public class GeneralPreferencesInfo {
 
   /** Number of changes to show in a screen. */
   public Integer changesPerPage;
+
   /** Type of download URL the user prefers to use. */
   public String downloadScheme;
 
@@ -145,7 +146,11 @@ public class GeneralPreferencesInfo {
   public List<String> changeTable;
   public Boolean allowBrowserNotifications;
   public Boolean allowSuggestCodeWhileCommenting;
+<<<<<<< HEAD   (4547c4 Set version to 3.11.0-rc3)
   public Boolean allowAutocompletingComments;
+||||||| BASE
+=======
+>>>>>>> BRANCH (6e1bad Merge branch 'stable-3.9' into stable-3.10)
 
   /**
    * The sidebar section that the user prefers to have open on the diff page, or "NONE" if all

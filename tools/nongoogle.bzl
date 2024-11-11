@@ -305,12 +305,16 @@ def declare_nongoogle_deps():
     )
 
     maven_jar(
+<<<<<<< HEAD   (4547c4 Set version to 3.11.0-rc3)
         name = "gson",
         artifact = "com.google.code.gson:gson:2.10.1",
         sha1 = "b3add478d4382b78ea20b1671390a858002feb6c",
     )
 
     maven_jar(
+||||||| BASE
+=======
+>>>>>>> BRANCH (6e1bad Merge branch 'stable-3.9' into stable-3.10)
         name = "protobuf-java",
         artifact = "com.google.protobuf:protobuf-java:3.25.3",
         sha1 = "d3200261955f3298e0d85c9892201e70492ce8eb",

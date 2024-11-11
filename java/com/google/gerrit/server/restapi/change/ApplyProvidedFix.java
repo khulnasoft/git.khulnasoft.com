@@ -86,8 +86,20 @@ public class ApplyProvidedFix implements RestModifyView<RevisionResource, ApplyP
   @Override
   public Response<EditInfo> apply(
       RevisionResource revisionResource, ApplyProvidedFixInput applyProvidedFixInput)
+<<<<<<< HEAD   (4547c4 Set version to 3.11.0-rc3)
       throws AuthException, BadRequestException, ResourceConflictException, IOException,
           ResourceNotFoundException, PermissionBackendException, RestApiException {
+||||||| BASE
+      throws AuthException, BadRequestException, ResourceConflictException, IOException,
+          ResourceNotFoundException, PermissionBackendException {
+=======
+      throws AuthException,
+          BadRequestException,
+          ResourceConflictException,
+          IOException,
+          ResourceNotFoundException,
+          PermissionBackendException {
+>>>>>>> BRANCH (6e1bad Merge branch 'stable-3.9' into stable-3.10)
     if (applyProvidedFixInput == null) {
       throw new BadRequestException("applyProvidedFixInput is required");
     }

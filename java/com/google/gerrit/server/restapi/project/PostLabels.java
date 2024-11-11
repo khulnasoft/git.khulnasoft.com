@@ -49,6 +49,7 @@ public class PostLabels
   }
 
   @Override
+<<<<<<< HEAD   (4547c4 Set version to 3.11.0-rc3)
   public String defaultCommitMessage() {
     return "Update labels";
   }
@@ -62,6 +63,24 @@ public class PostLabels
     }
     if (resource.commitMessage != null) {
       throw new BadRequestException("commit message on label definition input not supported");
+||||||| BASE
+  public Response<?> apply(ProjectResource rsrc, BatchLabelInput input)
+      throws AuthException, UnprocessableEntityException, PermissionBackendException, IOException,
+          ConfigInvalidException, BadRequestException, ResourceConflictException {
+    if (!user.get().isIdentifiedUser()) {
+      throw new AuthException("Authentication required");
+=======
+  public Response<?> apply(ProjectResource rsrc, BatchLabelInput input)
+      throws AuthException,
+          UnprocessableEntityException,
+          PermissionBackendException,
+          IOException,
+          ConfigInvalidException,
+          BadRequestException,
+          ResourceConflictException {
+    if (!user.get().isIdentifiedUser()) {
+      throw new AuthException("Authentication required");
+>>>>>>> BRANCH (6e1bad Merge branch 'stable-3.9' into stable-3.10)
     }
 
     return setLabel.updateLabel(config, labelType, resource);

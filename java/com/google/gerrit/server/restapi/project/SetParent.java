@@ -83,16 +83,44 @@ public class SetParent
 
   @Override
   public Response<String> apply(ProjectResource rsrc, ParentInput input)
+<<<<<<< HEAD   (4547c4 Set version to 3.11.0-rc3)
       throws AuthException, ResourceConflictException, ResourceNotFoundException,
           UnprocessableEntityException, IOException, PermissionBackendException,
           BadRequestException, MethodNotAllowedException {
+||||||| BASE
+      throws AuthException, ResourceConflictException, ResourceNotFoundException,
+          UnprocessableEntityException, IOException, PermissionBackendException,
+          BadRequestException {
+=======
+      throws AuthException,
+          ResourceConflictException,
+          ResourceNotFoundException,
+          UnprocessableEntityException,
+          IOException,
+          PermissionBackendException,
+          BadRequestException {
+>>>>>>> BRANCH (6e1bad Merge branch 'stable-3.9' into stable-3.10)
     return Response.ok(apply(rsrc, input, true));
   }
 
   public String apply(ProjectResource rsrc, ParentInput input, boolean checkIfAdmin)
+<<<<<<< HEAD   (4547c4 Set version to 3.11.0-rc3)
       throws AuthException, ResourceConflictException, ResourceNotFoundException,
           UnprocessableEntityException, IOException, PermissionBackendException,
           BadRequestException, MethodNotAllowedException {
+||||||| BASE
+      throws AuthException, ResourceConflictException, ResourceNotFoundException,
+          UnprocessableEntityException, IOException, PermissionBackendException,
+          BadRequestException {
+=======
+      throws AuthException,
+          ResourceConflictException,
+          ResourceNotFoundException,
+          UnprocessableEntityException,
+          IOException,
+          PermissionBackendException,
+          BadRequestException {
+>>>>>>> BRANCH (6e1bad Merge branch 'stable-3.9' into stable-3.10)
     IdentifiedUser user = rsrc.getUser().asIdentifiedUser();
     String parentName =
         MoreObjects.firstNonNull(Strings.emptyToNull(input.parent), allProjects.get());
@@ -119,8 +147,11 @@ public class SetParent
 
   public void validateParentUpdate(
       Project.NameKey project, IdentifiedUser user, String newParent, boolean checkIfAdmin)
-      throws AuthException, ResourceConflictException, UnprocessableEntityException,
-          PermissionBackendException, BadRequestException {
+      throws AuthException,
+          ResourceConflictException,
+          UnprocessableEntityException,
+          PermissionBackendException,
+          BadRequestException {
     if (checkIfAdmin) {
       if (allowProjectOwnersToChangeParent) {
         permissionBackend.user(user).project(project).check(ProjectPermission.WRITE_CONFIG);
