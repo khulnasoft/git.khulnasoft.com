@@ -33,7 +33,17 @@ public interface RestSession {
 
   RestResponse head(String endPoint) throws Exception;
 
+<<<<<<< HEAD   (686a78 Bazel: Don't build protobuf from the source)
   RestResponse put(String endPoint) throws Exception;
+||||||| BASE
+  public RestResponse put(String endPoint) throws IOException {
+    return put(endPoint, /* content = */ null);
+  }
+=======
+  public RestResponse put(String endPoint) throws IOException {
+    return put(endPoint, /* content= */ null);
+  }
+>>>>>>> BRANCH (64b8e1 Merge branch 'stable-3.8' into stable-3.9)
 
   RestResponse put(String endPoint, Object content) throws Exception;
 
@@ -43,7 +53,17 @@ public interface RestSession {
 
   RestResponse putRaw(String endPoint, RawInput stream) throws Exception;
 
+<<<<<<< HEAD   (686a78 Bazel: Don't build protobuf from the source)
   RestResponse post(String endPoint) throws Exception;
+||||||| BASE
+  public RestResponse post(String endPoint) throws IOException {
+    return post(endPoint, /* content = */ null);
+  }
+=======
+  public RestResponse post(String endPoint) throws IOException {
+    return post(endPoint, /* content= */ null);
+  }
+>>>>>>> BRANCH (64b8e1 Merge branch 'stable-3.8' into stable-3.9)
 
   RestResponse post(String endPoint, Object content) throws Exception;
 

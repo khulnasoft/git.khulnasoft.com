@@ -115,9 +115,20 @@ public class SubmitRequirementConfigValidator implements CommitValidationListene
         .loadModifiedFilesAgainstParentIfNecessary(
             receiveEvent.project.getNameKey(),
             receiveEvent.commit,
+<<<<<<< HEAD   (686a78 Bazel: Don't build protobuf from the source)
             /* parentNum=*/ 0,
             /* enableRenameDetection= */ true)
         .keySet().stream()
+||||||| BASE
+            /* parentNum=*/ 0,
+            DiffOptions.DEFAULTS)
+        .keySet().stream()
+=======
+            /* parentNum= */ 0,
+            DiffOptions.DEFAULTS)
+        .keySet()
+        .stream()
+>>>>>>> BRANCH (64b8e1 Merge branch 'stable-3.8' into stable-3.9)
         .anyMatch(fileName::equals);
   }
 

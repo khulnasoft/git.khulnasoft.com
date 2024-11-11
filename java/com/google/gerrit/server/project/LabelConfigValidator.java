@@ -345,8 +345,16 @@ public class LabelConfigValidator implements CommitValidationListener {
           receiveEvent.diffOperations.loadModifiedFilesAgainstParentIfNecessary(
               receiveEvent.getProjectNameKey(),
               receiveEvent.commit,
+<<<<<<< HEAD   (686a78 Bazel: Don't build protobuf from the source)
               /* parentNum=*/ 0,
               /* enableRenameDetection= */ true);
+||||||| BASE
+              /* parentNum=*/ 0,
+              DiffOptions.DEFAULTS);
+=======
+              /* parentNum= */ 0,
+              DiffOptions.DEFAULTS);
+>>>>>>> BRANCH (64b8e1 Merge branch 'stable-3.8' into stable-3.9)
     }
     return fileDiffOutputs.keySet().contains(fileName);
   }
