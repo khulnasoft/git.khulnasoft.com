@@ -454,7 +454,14 @@ class TagSet {
       return MoreObjects.toStringHelper(this).addValue(name()).add("refFlags", refFlags).toString();
     }
   }
+<<<<<<< HEAD   (b2131c Merge "Bump JGit to 3a7a9cb0e (stable-6.10 tip)" into stable)
   /** A ref along with its index into RoaringBitmap. */
+||||||| BASE
+  /** A ref along with its index into BitSet. */
+=======
+
+  /** A ref along with its index into BitSet. */
+>>>>>>> BRANCH (f7ddf5 Update google-java-format to 1.24.0)
   @VisibleForTesting
   static final class CachedRef extends AtomicReference<ObjectId> {
     private static final long serialVersionUID = 1L;

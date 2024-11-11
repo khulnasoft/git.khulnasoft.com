@@ -140,8 +140,18 @@ public class RebaseUtil {
    * @param rsrc the revision resource that should be rebased
    * @param rebaseInput the request input containing options for the rebase
    */
+<<<<<<< HEAD   (b2131c Merge "Bump JGit to 3a7a9cb0e (stable-6.10 tip)" into stable)
   public void checkCanRebaseOnBehalfOf(RevisionResource rsrc, RebaseInput rebaseInput)
       throws IOException, PermissionBackendException, BadRequestException,
+||||||| BASE
+  public RevisionResource onBehalfOf(RevisionResource rsrc, RebaseInput rebaseInput)
+      throws IOException, PermissionBackendException, BadRequestException,
+=======
+  public RevisionResource onBehalfOf(RevisionResource rsrc, RebaseInput rebaseInput)
+      throws IOException,
+          PermissionBackendException,
+          BadRequestException,
+>>>>>>> BRANCH (f7ddf5 Update google-java-format to 1.24.0)
           ResourceConflictException {
     if (rebaseInput.allowConflicts) {
       throw new BadRequestException(
@@ -157,7 +167,7 @@ public class RebaseUtil {
 
     CurrentUser caller = rsrc.getUser();
     Account.Id uploaderId = rsrc.getPatchSet().uploader();
-    IdentifiedUser uploader = userFactory.runAs(/*remotePeer= */ null, uploaderId, caller);
+    IdentifiedUser uploader = userFactory.runAs(/* remotePeer= */ null, uploaderId, caller);
     logger.atFine().log(
         "%s is rebasing patch set %s of project %s on behalf of uploader %s",
         caller.getLoggableName(),
@@ -189,7 +199,8 @@ public class RebaseUtil {
             rsrc.getNotes(),
             RefPermission.FORGE_AUTHOR,
             String.format(
-                "change %s: author of patch set %d is forged and the uploader %s cannot forge author",
+                "change %s: author of patch set %d is forged and the uploader %s cannot forge"
+                    + " author",
                 rsrc.getChange().getId(),
                 rsrc.getPatchSet().id().get(),
                 uploader.getLoggableName()));
@@ -200,8 +211,8 @@ public class RebaseUtil {
               rsrc.getNotes(),
               RefPermission.FORGE_SERVER,
               String.format(
-                  "change %s: author of patch set %d is the server identity and the uploader %s cannot forge"
-                      + " the server identity",
+                  "change %s: author of patch set %d is the server identity and the uploader %s"
+                      + " cannot forge the server identity",
                   rsrc.getChange().getId(),
                   rsrc.getPatchSet().id().get(),
                   uploader.getLoggableName()));
