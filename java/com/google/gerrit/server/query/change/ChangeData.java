@@ -421,7 +421,12 @@ public class ChangeData {
   private Boolean mergeable;
   private ObjectId metaRevision;
   private Set<String> hashtags;
+<<<<<<< HEAD   (b2131c Merge "Bump JGit to 3a7a9cb0e (stable-6.10 tip)" into stable)
   private ImmutableMap<String, String> customKeyedValues;
+||||||| BASE
+=======
+
+>>>>>>> BRANCH (f7ddf5 Update google-java-format to 1.24.0)
   /**
    * Map from {@link com.google.gerrit.entities.Account.Id} to the tip of the edit ref for this
    * change and a given user.
@@ -429,6 +434,7 @@ public class ChangeData {
   private Table<Account.Id, PatchSet.Id, Ref> editRefsByUser;
 
   private Set<Account.Id> reviewedBy;
+
   /**
    * Map from {@link com.google.gerrit.entities.Account.Id} to the tip of the draft comments ref for
    * this change and the user.
@@ -1236,8 +1242,7 @@ public class ChangeData {
       if (!change().isClosed() && submitRecords.size() == 1) {
         // Cache the SubmitRecord with allowClosed = !allowClosed as the SubmitRecord are the same.
         submitRecords.put(
-            options
-                .toBuilder()
+            options.toBuilder()
                 .recomputeOnClosedChanges(!options.recomputeOnClosedChanges())
                 .build(),
             records);
