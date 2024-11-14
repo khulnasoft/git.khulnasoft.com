@@ -1184,9 +1184,13 @@ export class GrComment extends LitElement {
         .fixSuggestionInfo=${this.generatedFixSuggestion}
         .patchSet=${this.comment?.patch_set}
         .commentId=${this.comment?.id}
+<<<<<<< HEAD   (2e6f73 Fix run_gjf.sh script)
         @preview-loaded=${(event: CustomEvent<PreviewLoadedDetail>) =>
           (this.previewedGeneratedFixSuggestion =
             event.detail.previewLoadedFor)}
+||||||| BASE
+=======
+>>>>>>> BRANCH (7b15f5 Merge "Revert: Respect user preference for WIP by default" i)
       ></gr-suggestion-diff-preview>`;
     } else {
       return nothing;

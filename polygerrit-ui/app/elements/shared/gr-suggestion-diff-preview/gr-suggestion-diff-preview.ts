@@ -36,7 +36,12 @@ import {createChangeUrl} from '../../../models/views/change';
 import {getFileExtension} from '../../../utils/file-util';
 
 export interface PreviewLoadedDetail {
+<<<<<<< HEAD   (2e6f73 Fix run_gjf.sh script)
   previewLoadedFor?: FixSuggestionInfo;
+||||||| BASE
+=======
+  previewLoadedFor?: string | FixSuggestionInfo;
+>>>>>>> BRANCH (7b15f5 Merge "Revert: Respect user preference for WIP by default" i)
 }
 /**
  * Diff preview for
@@ -288,8 +293,12 @@ export class GrSuggestionDiffPreview extends LitElement {
         fixSuggestion?.replacements?.[0].path ?? ''
       ),
       commentId: this.commentId ?? '',
+<<<<<<< HEAD   (2e6f73 Fix run_gjf.sh script)
       success: res.ok,
       status: res.status,
+||||||| BASE
+=======
+>>>>>>> BRANCH (7b15f5 Merge "Revert: Respect user preference for WIP by default" i)
     });
     if (res?.ok) {
       this.getNavigation().setUrl(
