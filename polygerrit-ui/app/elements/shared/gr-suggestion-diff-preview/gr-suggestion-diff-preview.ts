@@ -36,7 +36,12 @@ import {createChangeUrl} from '../../../models/views/change';
 import {getFileExtension} from '../../../utils/file-util';
 
 export interface PreviewLoadedDetail {
+<<<<<<< HEAD   (3a52cb Merge "gr-create-change-dialog: Give more width to messageIn)
   previewLoadedFor?: FixSuggestionInfo;
+||||||| BASE
+=======
+  previewLoadedFor?: string | FixSuggestionInfo;
+>>>>>>> BRANCH (d1b627 change-model: Allow viewing change edit commit msg in change)
 }
 /**
  * Diff preview for
@@ -127,14 +132,6 @@ export class GrSuggestionDiffPreview extends LitElement {
       this,
       () => this.getChangeModel().changeNum$,
       changeNum => (this.changeNum = changeNum)
-    );
-    subscribe(
-      this,
-      () => this.getChangeModel().revisions$,
-      revisions =>
-        (this.hasEdit = Object.values(revisions).some(
-          info => info._number === EDIT
-        ))
     );
     subscribe(
       this,
@@ -288,8 +285,12 @@ export class GrSuggestionDiffPreview extends LitElement {
         fixSuggestion?.replacements?.[0].path ?? ''
       ),
       commentId: this.commentId ?? '',
+<<<<<<< HEAD   (3a52cb Merge "gr-create-change-dialog: Give more width to messageIn)
       success: res.ok,
       status: res.status,
+||||||| BASE
+=======
+>>>>>>> BRANCH (d1b627 change-model: Allow viewing change edit commit msg in change)
     });
     if (res?.ok) {
       this.getNavigation().setUrl(
