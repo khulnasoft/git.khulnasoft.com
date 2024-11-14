@@ -1184,9 +1184,13 @@ export class GrComment extends LitElement {
         .fixSuggestionInfo=${this.generatedFixSuggestion}
         .patchSet=${this.comment?.patch_set}
         .commentId=${this.comment?.id}
+<<<<<<< HEAD   (3a52cb Merge "gr-create-change-dialog: Give more width to messageIn)
         @preview-loaded=${(event: CustomEvent<PreviewLoadedDetail>) =>
           (this.previewedGeneratedFixSuggestion =
             event.detail.previewLoadedFor)}
+||||||| BASE
+=======
+>>>>>>> BRANCH (d1b627 change-model: Allow viewing change edit commit msg in change)
       ></gr-suggestion-diff-preview>`;
     } else {
       return nothing;
