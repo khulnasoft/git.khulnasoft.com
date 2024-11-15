@@ -312,8 +312,19 @@ public class RebaseChangeOp implements BatchUpdateOp {
 
   @Override
   public void updateRepo(RepoContext ctx)
+<<<<<<< HEAD   (24fdd4 Merge branch 'stable-3.9' into stable-3.10)
       throws InvalidChangeOperationException, RestApiException, IOException, NoSuchChangeException,
           PermissionBackendException, DiffNotAvailableException {
+||||||| BASE
+      throws InvalidChangeOperationException, RestApiException, IOException, NoSuchChangeException,
+          PermissionBackendException {
+=======
+      throws InvalidChangeOperationException,
+          RestApiException,
+          IOException,
+          NoSuchChangeException,
+          PermissionBackendException {
+>>>>>>> BRANCH (36e048 Re-run gjf 1.24)
     // Ok that originalPatchSet was not read in a transaction, since we just
     // need its revision.
     RevWalk rw = ctx.getRevWalk();
