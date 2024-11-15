@@ -48,7 +48,17 @@ public class CreateAccessChange implements RestModifyView<ProjectResource, Proje
 
   @Override
   public Response<ChangeInfo> apply(ProjectResource rsrc, ProjectAccessInput input)
+<<<<<<< HEAD   (549c09 Merge branch 'stable-3.10' into stable-3.11)
       throws PermissionBackendException, IOException, ConfigInvalidException, UpdateException,
+||||||| BASE
+      throws PermissionBackendException, IOException, ConfigInvalidException, InvalidNameException,
+=======
+      throws PermissionBackendException,
+          IOException,
+          ConfigInvalidException,
+          InvalidNameException,
+          UpdateException,
+>>>>>>> BRANCH (70319f Merge branch 'stable-3.9' into stable-3.10)
           RestApiException {
     ImmutableList<AccessSection> removals =
         setAccess.getAccessSections(input.remove, /* rejectNonResolvableGroups= */ false);

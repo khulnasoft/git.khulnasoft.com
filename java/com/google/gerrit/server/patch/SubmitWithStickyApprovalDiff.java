@@ -107,9 +107,19 @@ public class SubmitWithStickyApprovalDiff {
             CommentCumulativeSizeValidator.DEFAULT_CUMULATIVE_COMMENT_SIZE_LIMIT);
   }
 
+<<<<<<< HEAD   (549c09 Merge branch 'stable-3.10' into stable-3.11)
   public String computeDiffFromModifiedFiles(
       ChangeNotes notes, CurrentUser currentUser, ImmutableList<FileDiffOutput> modifiedFilesList)
       throws AuthException, IOException, PermissionBackendException,
+||||||| BASE
+  public String apply(ChangeNotes notes, CurrentUser currentUser)
+      throws AuthException, IOException, PermissionBackendException,
+=======
+  public String apply(ChangeNotes notes, CurrentUser currentUser)
+      throws AuthException,
+          IOException,
+          PermissionBackendException,
+>>>>>>> BRANCH (70319f Merge branch 'stable-3.9' into stable-3.10)
           InvalidChangeOperationException {
 
     PatchSet currentPatchset = notes.getCurrentPatchSet();
@@ -215,7 +225,9 @@ public class SubmitWithStickyApprovalDiff {
       CurrentUser currentUser,
       @Nullable List<String> formatterResult,
       boolean isDiffTooLarge)
-      throws AuthException, InvalidChangeOperationException, IOException,
+      throws AuthException,
+          InvalidChangeOperationException,
+          IOException,
           PermissionBackendException {
     StringBuilder diff =
         new StringBuilder(

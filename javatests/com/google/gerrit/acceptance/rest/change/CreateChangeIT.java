@@ -122,6 +122,11 @@ public class CreateChangeIT extends AbstractDaemonTest {
   @Inject private ExtensionRegistry extensionRegistry;
   @Inject private CreateChange createChangeImpl;
   @Inject private BatchUpdate.Factory updateFactory;
+<<<<<<< HEAD   (549c09 Merge branch 'stable-3.10' into stable-3.11)
+||||||| BASE
+=======
+  ;
+>>>>>>> BRANCH (70319f Merge branch 'stable-3.9' into stable-3.10)
 
   @Before
   public void addNonCommitHead() throws Exception {
