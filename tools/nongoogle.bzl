@@ -266,12 +266,16 @@ def declare_nongoogle_deps():
         name = "soy",
         artifact = "com.google.template:soy:2024-01-30",
         sha1 = "6e9ccb00926325c7a9293ed05a2eaf56ea15d60e",
+<<<<<<< HEAD   (02a8cb Update git submodules)
     )
 
     maven_jar(
         name = "protobuf-java",
         artifact = "com.google.protobuf:protobuf-java:3.25.3",
         sha1 = "d3200261955f3298e0d85c9892201e70492ce8eb",
+||||||| BASE
+=======
+>>>>>>> BRANCH (298fbe Merge "Fix save button visibility for repo access UI" into s)
     )
 
     # Test-only dependencies below.
