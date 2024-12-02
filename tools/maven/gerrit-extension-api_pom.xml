@@ -2,7 +2,13 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.google.gerrit</groupId>
   <artifactId>gerrit-extension-api</artifactId>
+<<<<<<< HEAD   (c4f032 Make logging apply fix in gr-apply-dialog similar to 1-click)
   <version>3.12.0-SNAPSHOT</version>
+||||||| BASE
+  <version>3.11.0-SNAPSHOT</version>
+=======
+  <version>3.11.1-SNAPSHOT</version>
+>>>>>>> BRANCH (ffce10 Set Gerrit typescript API to 3.11.0)
   <packaging>jar</packaging>
   <name>Gerrit Code Review - Extension API</name>
   <description>API for Gerrit Extensions</description>
