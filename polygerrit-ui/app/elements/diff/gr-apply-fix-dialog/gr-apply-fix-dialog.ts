@@ -95,6 +95,8 @@ export class GrApplyFixDialog extends LitElement {
   @state()
   loading = false;
 
+  @state() isChangeMerged = false;
+
   @state()
   hasEdit = false;
 
@@ -160,6 +162,7 @@ export class GrApplyFixDialog extends LitElement {
       () => this.getChangeModel().status$,
       status => (this.isChangeMerged = status === ChangeStatus.MERGED)
     );
+<<<<<<< HEAD   (c4f032 Make logging apply fix in gr-apply-dialog similar to 1-click)
     subscribe(
       this,
       () => this.getChangeModel().revisions$,
@@ -168,6 +171,9 @@ export class GrApplyFixDialog extends LitElement {
           info => info._number === EDIT
         ))
     );
+||||||| BASE
+=======
+>>>>>>> BRANCH (ffce10 Set Gerrit typescript API to 3.11.0)
   }
 
   static override get styles() {
