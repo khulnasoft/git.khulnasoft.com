@@ -2,7 +2,13 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.google.gerrit</groupId>
   <artifactId>gerrit-war</artifactId>
+<<<<<<< HEAD   (a3b5e0 Update @gerritcodereview/typescript-api to 3.11.0)
   <version>3.11.1-SNAPSHOT</version>
+||||||| BASE
+  <version>3.10.3-SNAPSHOT</version>
+=======
+  <version>3.10.4-SNAPSHOT</version>
+>>>>>>> BRANCH (0b5bc8 Merge branch 'stable-3.9' into stable-3.10)
   <packaging>war</packaging>
   <name>Gerrit Code Review - WAR</name>
   <description>Gerrit WAR</description>
