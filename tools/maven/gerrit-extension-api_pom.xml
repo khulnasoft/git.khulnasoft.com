@@ -2,7 +2,13 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.google.gerrit</groupId>
   <artifactId>gerrit-extension-api</artifactId>
+<<<<<<< HEAD   (b6ec1f Add base url to service-worker url)
   <version>3.9.9-SNAPSHOT</version>
+||||||| BASE
+  <version>3.8.10-SNAPSHOT</version>
+=======
+  <version>3.8.11-SNAPSHOT</version>
+>>>>>>> BRANCH (e8a7a0 Update jgit to 7fedd15c82 (stable-6.10))
   <packaging>jar</packaging>
   <name>Gerrit Code Review - Extension API</name>
   <description>API for Gerrit Extensions</description>
