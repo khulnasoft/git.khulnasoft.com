@@ -2,7 +2,13 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.google.gerrit</groupId>
   <artifactId>gerrit-plugin-api</artifactId>
+<<<<<<< HEAD   (5af86f Set version to 3.10.4-SNAPSHOT)
   <version>3.10.4-SNAPSHOT</version>
+||||||| BASE
+  <version>3.9.8-SNAPSHOT</version>
+=======
+  <version>3.9.9-SNAPSHOT</version>
+>>>>>>> BRANCH (b6ec1f Add base url to service-worker url)
   <packaging>jar</packaging>
   <name>Gerrit Code Review - Plugin API</name>
   <description>API for Gerrit Plugins</description>
