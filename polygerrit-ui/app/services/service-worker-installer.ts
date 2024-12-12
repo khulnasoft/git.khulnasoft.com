@@ -82,7 +82,13 @@ export class ServiceWorkerInstaller extends Model<ServiceWorkerInstallerState> {
           navigator.serviceWorker.controller?.postMessage({
             type: ServiceWorkerMessageType.USER_PREFERENCE_CHANGE,
             allowBrowserNotificationsPreference:
+<<<<<<< HEAD   (b58a94 Merge "AccountsUpdateNoteDbImpl: fix external IDs check for )
               this.allowBrowserNotificationsPreference,
+||||||| BASE
+=======
+              this.allowBrowserNotificationsPreference &&
+              this.flagsService.isEnabled(KnownExperimentId.PUSH_NOTIFICATIONS),
+>>>>>>> BRANCH (b09ca1 Merge branch 'stable-3.10' into stable-3.11)
           });
         }
       }
