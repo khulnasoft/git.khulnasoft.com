@@ -2,7 +2,13 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.google.gerrit</groupId>
   <artifactId>gerrit-extension-api</artifactId>
+<<<<<<< HEAD   (36e81b Fix triggering mentions on safari and firefox)
   <version>3.11.2-SNAPSHOT</version>
+||||||| BASE
+  <version>3.10.4-SNAPSHOT</version>
+=======
+  <version>3.10.5-SNAPSHOT</version>
+>>>>>>> BRANCH (d5a168 Merge branch 'stable-3.9' into stable-3.10)
   <packaging>jar</packaging>
   <name>Gerrit Code Review - Extension API</name>
   <description>API for Gerrit Extensions</description>
