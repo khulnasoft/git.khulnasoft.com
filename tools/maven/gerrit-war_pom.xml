@@ -2,7 +2,13 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.google.gerrit</groupId>
   <artifactId>gerrit-war</artifactId>
+<<<<<<< HEAD   (6543e6 Set version to 3.10.5-SNAPSHOT)
   <version>3.10.5-SNAPSHOT</version>
+||||||| BASE
+  <version>3.9.9-SNAPSHOT</version>
+=======
+  <version>3.9.10-SNAPSHOT</version>
+>>>>>>> BRANCH (c0cbcb Merge branch 'stable-3.8' into stable-3.9)
   <packaging>war</packaging>
   <name>Gerrit Code Review - WAR</name>
   <description>Gerrit WAR</description>
