@@ -17,14 +17,30 @@ package com.google.gerrit.acceptance.server.mail;
 import static com.google.common.truth.Truth.assertThat;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
+<<<<<<< HEAD   (9cb4f9 Merge "Support SO_TIMEOUT configuration in Smtp email sender)
 import com.google.gerrit.acceptance.Sandboxed;
 import com.google.gerrit.acceptance.UseLocalDisk;
+||||||| BASE
+=======
+import com.google.common.collect.Iterables;
+>>>>>>> BRANCH (b4206a Merge branch 'stable-3.6' into stable-3.7)
 import com.google.gerrit.acceptance.config.GerritConfig;
 import com.google.gerrit.entities.EmailHeader;
 import com.google.gerrit.entities.EmailHeader.StringEmailHeader;
+<<<<<<< HEAD   (9cb4f9 Merge "Support SO_TIMEOUT configuration in Smtp email sender)
 import com.google.gerrit.server.config.SitePaths;
+||||||| BASE
+=======
+import com.google.gerrit.extensions.common.ChangeInfo;
+import com.google.gerrit.extensions.common.CommentInfo;
+>>>>>>> BRANCH (b4206a Merge branch 'stable-3.6' into stable-3.7)
 import java.net.URI;
+<<<<<<< HEAD   (9cb4f9 Merge "Support SO_TIMEOUT configuration in Smtp email sender)
 import java.nio.file.Files;
+||||||| BASE
+=======
+import java.util.List;
+>>>>>>> BRANCH (b4206a Merge branch 'stable-3.6' into stable-3.7)
 import java.util.Map;
 import javax.inject.Inject;
 import org.junit.Test;
@@ -73,6 +89,7 @@ public class MailSenderIT extends AbstractMailIT {
   }
 
   @Test
+<<<<<<< HEAD   (9cb4f9 Merge "Support SO_TIMEOUT configuration in Smtp email sender)
   @Sandboxed
   public void useCustomTemplates() throws Exception {
     String customTemplate =
@@ -84,11 +101,35 @@ public class MailSenderIT extends AbstractMailIT {
     createChangeWithReview(user);
     String subject = headerString(sender.getMessages().iterator().next().headers(), "Subject");
     assertThat(subject).isEqualTo("CUSTOM-TEMPLATE");
+||||||| BASE
+=======
+  public void outgoingMailWithACommentsInUnchangedFile() throws Exception {
+    String adminInlineComment = "comment from admin in Line 1";
+    String userInlineComment =
+        String.format("reply from user %s to comment made by admin in Line 1", user.fullName());
+    String changeId =
+        createChangeWithUnchangedFileReviewed(user, adminInlineComment, userInlineComment);
+    List<CommentInfo> comments = gApi.changes().id(changeId).commentsRequest().getAsList();
+    assertThat(comments).hasSize(2);
+    String lastCommentId = Iterables.getLast(comments).id;
+    ChangeInfo changeInfo = gApi.changes().id(changeId).get();
+    String expectedBodyAsString =
+        "PS1, Line 1: this is line 1 \n" + "> " + adminInlineComment + "\n" + userInlineComment;
+    assertThat(sender.getMessages()).hasSize(1);
+    String bodyAsString = sender.getMessages().iterator().next().body();
+    assertThat(bodyAsString).contains(expectedBodyAsString);
+    assertThat(bodyAsString).contains(getChangeUrl(changeInfo) + "/comment/" + lastCommentId);
+    assertThat(bodyAsString).contains("File gerrit-server/test.txt:\n");
+>>>>>>> BRANCH (b4206a Merge branch 'stable-3.6' into stable-3.7)
   }
 
   private String headerString(Map<String, EmailHeader> headers, String name) {
     EmailHeader header = headers.get(name);
     assertThat(header).isInstanceOf(StringEmailHeader.class);
     return ((StringEmailHeader) header).getString();
+  }
+
+  private String getChangeUrl(ChangeInfo changeInfo) {
+    return canonicalWebUrl.get() + "c/" + changeInfo.project + "/+/" + changeInfo._number;
   }
 }
