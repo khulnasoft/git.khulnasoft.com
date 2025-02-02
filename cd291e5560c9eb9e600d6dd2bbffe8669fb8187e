@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65e9d89b_29ff26db",
+        "filename": "java/com/google/gerrit/server/notedb/OpenRepo.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1006192
+      },
+      "writtenOn": "2025-02-02T19:08:46Z",
+      "side": 1,
+      "message": "This is leaking resources: the `ChainedReceiveCommands` should be closed otherwise it would not close the `RepoRefCache` and therefore increasing the reference to the `Repository` in `RepositoryCache`.",
+      "range": {
+        "startLine": 54,
+        "startChar": 41,
+        "endLine": 54,
+        "endChar": 73
+      },
+      "revId": "cd291e5560c9eb9e600d6dd2bbffe8669fb8187e",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    }
+  ]
+}
