@@ -535,12 +535,31 @@ will be transmitted only over HTTPS protocol.
 +
 By default, `false`.
 
+<<<<<<< HEAD   (c69a9f Merge branch 'stable-3.10' into stable-3.11)
 [[auth.cookieHttpOnly]]auth.cookieHttpOnly::
 +
 Sets "httpOnly" flag of the authentication cookie. If `true`, cookie
 values can't be accessed by client side scripts.
 +
 By default, `true`.
+||||||| BASE
+=======
+[[auth.externalIdsRefExpiry]]auth.externalIdsRefExpiry::
++
+Define TTL value for memoizing the refs/meta/external-ids sha1 rather than opening
+the All-Users repo. This allows faster external-ids refs lookup.
++
+Values should use common unit suffixes to express their setting:
++
+* s, sec, second, seconds
+* m, min, minute, minutes
++
++ Setting this to `0` disables memoization.
++
+**Note** during the memoization time exterenal-ids modification are not visible by Gerrit.
++
+By default `0`.
+>>>>>>> BRANCH (f64575 Introduce auth.externalIdsRefExpiry)
 
 [[auth.emailFormat]]auth.emailFormat::
 +
