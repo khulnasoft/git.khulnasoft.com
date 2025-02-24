@@ -40,6 +40,14 @@ import com.google.gerrit.server.notedb.ChangeNotes;
 import com.google.gerrit.server.permissions.PermissionBackend;
 import com.google.gerrit.server.project.ProjectCache;
 import com.google.gerrit.server.project.ProjectState;
+<<<<<<< HEAD   (cc18d9 Merge branch 'stable-2.16' into stable-3.0)
+||||||| BASE
+import com.google.gwtorm.server.OrmException;
+=======
+import com.google.gerrit.server.query.change.ChangeData;
+import com.google.gerrit.server.query.change.InternalChangeQuery;
+import com.google.gwtorm.server.OrmException;
+>>>>>>> BRANCH (190b29 Merge "Align the change.maxSubmittableAtOnce default in docu)
 import com.google.inject.Inject;
 import com.google.inject.TypeLiteral;
 import com.google.inject.assistedinject.Assisted;
@@ -75,6 +83,7 @@ public class ChangeResource implements RestResource, HasETag {
   private final PermissionBackend permissionBackend;
   private final StarredChangesUtil starredChangesUtil;
   private final ProjectCache projectCache;
+  private final Provider<InternalChangeQuery> queryProvider;
   private final ChangeNotes notes;
   private final CurrentUser user;
 
@@ -86,6 +95,7 @@ public class ChangeResource implements RestResource, HasETag {
       PermissionBackend permissionBackend,
       StarredChangesUtil starredChangesUtil,
       ProjectCache projectCache,
+      Provider<InternalChangeQuery> queryProvider,
       @Assisted ChangeNotes notes,
       @Assisted CurrentUser user) {
     this.accountCache = accountCache;
@@ -94,6 +104,7 @@ public class ChangeResource implements RestResource, HasETag {
     this.permissionBackend = permissionBackend;
     this.starredChangesUtil = starredChangesUtil;
     this.projectCache = projectCache;
+    this.queryProvider = queryProvider;
     this.notes = notes;
     this.user = user;
   }
@@ -135,6 +146,18 @@ public class ChangeResource implements RestResource, HasETag {
         .putLong(getChange().getLastUpdatedOn().getTime())
         .putInt(getChange().getRowVersion())
         .putInt(user.isIdentifiedUser() ? user.getAccountId().get() : 0);
+
+    // Add index status to ETag
+    try {
+      for (ChangeData changeFromIndex : queryProvider.get().byLegacyChangeId(getChange().getId())) {
+        h.putLong(changeFromIndex.change().getLastUpdatedOn().getTime())
+            .putInt(changeFromIndex.change().getRowVersion());
+      }
+    } catch (OrmException e) {
+      logger.atWarning().withCause(e).log(
+          "Unable to include the index status in ETag for project %s, change %d",
+          getProject().get(), getChange().getChangeId());
+    }
 
     if (user.isIdentifiedUser()) {
       for (AccountGroup.UUID uuid : user.getEffectiveGroups().getKnownGroups()) {
