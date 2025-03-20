@@ -380,8 +380,20 @@ public class H2CacheImpl<K, V> extends AbstractLoadingCache<K, V> implements Per
       return new ObjectKeyTypeImpl<>(serializer);
     }
 
+<<<<<<< HEAD   (ca492c Merge "Avoid duplicate fill in AccountLoader.")
     void open() {
       bloomFilter.initIfNeeded();
+||||||| BASE
+    synchronized void open() {
+      if (buildBloomFilter && bloomFilter == null) {
+        bloomFilter = buildBloomFilter();
+      }
+=======
+    synchronized void open() {
+      if (buildBloomFilter && bloomFilter == null) {
+        buildBloomFilter();
+      }
+>>>>>>> BRANCH (56c6fd Merge branch 'stable-3.10' into stable-3.11)
     }
 
     void close() {
@@ -391,8 +403,36 @@ public class H2CacheImpl<K, V> extends AbstractLoadingCache<K, V> implements Per
       }
     }
 
+<<<<<<< HEAD   (ca492c Merge "Avoid duplicate fill in AccountLoader.")
     private boolean mightContain(K key) {
       return bloomFilter.mightContain(key);
+||||||| BASE
+    boolean mightContain(K key) {
+      BloomFilter<K> b = bloomFilter;
+      if (buildBloomFilter && b == null) {
+        synchronized (this) {
+          b = bloomFilter;
+          if (b == null) {
+            b = buildBloomFilter();
+            bloomFilter = b;
+          }
+        }
+      }
+      return b == null || b.mightContain(key);
+=======
+    boolean mightContain(K key) {
+      BloomFilter<K> b = bloomFilter;
+      if (buildBloomFilter && b == null) {
+        synchronized (this) {
+          b = bloomFilter;
+          if (b == null) {
+            buildBloomFilter();
+            b = bloomFilter;
+          }
+        }
+      }
+      return b == null || b.mightContain(key);
+>>>>>>> BRANCH (56c6fd Merge branch 'stable-3.10' into stable-3.11)
     }
 
     private void buildBloomFilter() {
@@ -411,11 +451,13 @@ public class H2CacheImpl<K, V> extends AbstractLoadingCache<K, V> implements Per
 
         try (PreparedStatement ps = c.conn.prepareStatement("SELECT k FROM data WHERE version=?")) {
           ps.setInt(1, version);
+          BloomFilter<K> b = newBloomFilter();
           try (ResultSet r = ps.executeQuery()) {
             while (r.next()) {
               bloomFilter.buildPut(keyType.get(r, 1));
             }
           }
+          bloomFilter = b;
         } catch (Exception e) {
           if (Throwables.getCausalChain(e).stream()
               .anyMatch(InvalidClassException.class::isInstance)) {
@@ -433,11 +475,21 @@ public class H2CacheImpl<K, V> extends AbstractLoadingCache<K, V> implements Per
             throw e;
           }
         }
+<<<<<<< HEAD   (ca492c Merge "Avoid duplicate fill in AccountLoader.")
         bloomFilter.build();
+||||||| BASE
+        return b;
+=======
+>>>>>>> BRANCH (56c6fd Merge branch 'stable-3.10' into stable-3.11)
       } catch (IOException | SQLException e) {
         logger.atWarning().log("Cannot build BloomFilter for %s: %s", url, e.getMessage());
         c = close(c);
+<<<<<<< HEAD   (ca492c Merge "Avoid duplicate fill in AccountLoader.")
         bloomFilter.build();
+||||||| BASE
+        return null;
+=======
+>>>>>>> BRANCH (56c6fd Merge branch 'stable-3.10' into stable-3.11)
       } finally {
         release(c);
       }
